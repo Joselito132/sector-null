@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL_04</title>
+<!--
+  FRAGMENT IV — THE LANGUAGE BENEATH THE LANGUAGE
+  George Boole, 1854. "An Investigation of the Laws of Thought."
+  He reduced all human logic to two states: true and false. one and zero.
+  Thirty years later, machines began to think in his language.
+
+  BLOCK A — binary, 8 bits per character, ASCII table
+  01101011 01100101 01101110 01101010 01101001
+  convert each byte: decimal → ASCII character
+
+  BLOCK B — hexadecimal, base 16
+  64 72 61 67
+  0-9 then A-F. each pair = one byte = one character.
+
+  combine both results. that is what you are looking for.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+:root{--g:#00ff88;--d:#003322;--dark:#030805;--mid:#0a0f0b;--t:#009955;--r:#cc2233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--t);font-family:'Share Tech Mono',monospace;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none}
+header{border-bottom:1px solid var(--d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--d);letter-spacing:2px;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:15px;color:var(--g);letter-spacing:6px}
+.phases{display:flex;gap:5px}
+.ph{width:20px;height:20px;border-radius:50%;border:1px solid var(--d);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.ph.cur{border-color:var(--g);color:var(--g)}
+.ph.done{background:var(--d);color:var(--g);border-color:var(--d)}
+main{max-width:660px;margin:0 auto;padding:3rem 1.5rem 7rem}
+.stamp{font-size:11px;color:var(--d);letter-spacing:3px;margin-bottom:3rem;border-left:2px solid var(--d);padding-left:1rem}
+h1{font-size:clamp(32px,7vw,56px);letter-spacing:8px;color:var(--g);margin-bottom:.5rem;font-weight:400}
+h1::after{content:' ▌';animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.lore{font-size:13px;color:var(--d);line-height:2.2;margin:2.5rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.lore em{color:#005533;font-style:normal}
+.block-wrap{margin:1.5rem 0;padding:1.5rem;border:1px solid var(--d);background:var(--mid);position:relative}
+.block-wrap::before{content:attr(data-label);position:absolute;top:-10px;left:12px;background:var(--mid);padding:0 8px;font-size:10px;color:var(--d);letter-spacing:2px}
+.ct{font-size:15px;color:var(--g);letter-spacing:3px;line-height:2.5;word-break:break-all}
+.block-note{font-size:11px;color:var(--d);margin-top:1rem;line-height:1.9;letter-spacing:.5px}
+.footer-note{font-size:11px;color:var(--d);margin-top:2rem;line-height:2.2;border-top:1px solid #001a0e;padding-top:1.5rem}
+.gate{margin-top:2.5rem;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.gate p{font-size:11px;color:var(--d);letter-spacing:2px;margin-bottom:1rem}
+#ans{width:100%;background:transparent;border:none;border-bottom:1px solid var(--d);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:15px;padding:8px 0;outline:none;letter-spacing:3px}
+#ans:focus{border-bottom-color:var(--g)}
+#ans::placeholder{color:#001a0e}
+#fb{min-height:32px;margin-top:1rem;font-size:12px;letter-spacing:1px;transition:color .3s;color:var(--d)}
+#fb.ok{color:var(--g)}
+#fb.err{color:var(--r)}
+.ghost{color:var(--dark);font-size:9px;user-select:text}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--d);padding:.6rem 2rem;display:flex;justify-content:space-between;font-size:10px;color:var(--d);background:var(--dark);letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SECTOR_NULL</span>
+  <div class="phases">
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph cur">IV</div>
+    <div class="ph">V</div>
+  </div>
+  <span id="clk"></span>
+</header>
+
+<main>
+  <div class="stamp">FRAGMENT 004 // CLASSIFICATION: RESTRICTED // LAYER: MACHINE</div>
+
+  <h1>SUBSTRATE</h1>
+
+  <div class="lore">
+    In 1854, a mathematician named George Boole published a book that no one read.<br><br>
+    He argued that all human thought — every decision, every judgment, every truth —
+    could be reduced to a sequence of ones and zeros. Presence and absence.
+    True and false. <em>On and off.</em><br><br>
+    His colleagues dismissed him. He died eleven years later, underpaid and undervalued,
+    of pneumonia he caught walking to a lecture in the rain.<br><br>
+    Eighty years after his death, Claude Shannon used Boole's logic to design
+    the first electronic circuits. Every computer ever built runs on the foundation
+    of a man who died thinking no one cared.<br><br>
+    The fragments below speak his language.
+    One block uses base 2. One block uses base 16.
+    Both describe the same thing from different angles.<br><br>
+    <em>Machines have always known how to read this. Now you must too.</em>
+  </div>
+
+  <div class="block-wrap" data-label="BLOCK A — RECOVERED DATA STREAM">
+    <div class="ct">01101011&nbsp; 01100101&nbsp; 01101110&nbsp; 01101010&nbsp; 01101001</div>
+    <p class="block-note">
+      // five units. eight positions each.<br>
+      // each position: a power of two. rightmost = 2⁰. leftmost = 2⁷.<br>
+      // sum the positions where the value is 1. consult ASCII table.
+    </p>
+  </div>
+
+  <div class="block-wrap" data-label="BLOCK B — SECONDARY FRAGMENT">
+    <div class="ct">64&nbsp; 72&nbsp; 61&nbsp; 67</div>
+    <p class="block-note">
+      // four units. base sixteen.<br>
+      // digits run 0 through 9, then A through F (10 through 15).<br>
+      // each pair encodes a single character. ASCII table applies.
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Two fragments. Two systems. One identity.<br>
+    Decode both. Concatenate the results.<br>
+    What you find is a name that has appeared before.<br>
+    Enter the combined output below.<br>
+    <em style="color:#002a1a">The river does not end at the source. It ends where it reaches something larger.</em>
+    <span class="ghost"> Ignoramus, I recommend you to use your brain, because if you wanna be in this, I'll need something bigger than this. </span>
+  </div>
+
+  <div class="gate">
+    <p>// COMBINED OUTPUT OF BOTH BLOCKS</p>
+    <input id="ans" type="text" placeholder="_ _ _ _ _ _ _ _ _" autocomplete="off" spellcheck="false" maxlength="30"/>
+    <div id="fb"></div>
+  </div>
+</main>
+
+<footer>
+  <span>SECTOR_NULL</span>
+  <span>IV / V</span>
+  <span id="sid"></span>
+</footer>
+
+<script>
+const ACCEPT = ['KENJIDRAG','KENJI DRAG','KENJI-DRAG'];
+function norm(s){ return s.toUpperCase().replace(/[^A-Z]/g,''); }
+
+document.getElementById('ans').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = norm(this.value);
+  const fb = document.getElementById('fb');
+  if(ACCEPT.map(a=>norm(a)).includes(v)){
+    fb.className = 'ok';
+    fb.textContent = '> substrates aligned. one layer remains.';
+    sessionStorage.setItem('p4','1');
+    setTimeout(()=>{ window.location.href='../phase5/index.html'; }, 1800);
+  } else {
+    fb.className = 'err';
+    fb.textContent = '> incorrect output. the blocks do not change.';
+  }
+});
+
+document.getElementById('sid').textContent = 'SID:'+Math.random().toString(36).slice(2,9).toUpperCase();
+function tick(){document.getElementById('clk').textContent=new Date().toISOString().replace('T',' ').slice(0,19)}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>

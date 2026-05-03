@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL_01</title>
+<!--
+  FRAGMENT I — THE SHIFT OF EMPIRES
+  Julius Caesar, 100 BC – 44 BC.
+  He did not invent secrecy. He perfected displacement.
+  Every letter moved. The same distance. Always.
+  His enemies read nothing. His allies read everything.
+  The distance: think of the month he was born. Count its position. Subtract one.
+  [ July = 7th month. 7 - 4 = ? ]
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+:root{--g:#00ff88;--d:#003322;--dark:#030805;--mid:#0a0f0b;--t:#009955;--r:#cc2233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--t);font-family:'Share Tech Mono',monospace;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none}
+header{border-bottom:1px solid var(--d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--d);letter-spacing:2px;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:15px;color:var(--g);letter-spacing:6px}
+.phases{display:flex;gap:5px}
+.ph{width:20px;height:20px;border-radius:50%;border:1px solid var(--d);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.ph.cur{border-color:var(--g);color:var(--g)}
+main{max-width:660px;margin:0 auto;padding:3rem 1.5rem 7rem}
+.stamp{font-size:11px;color:var(--d);letter-spacing:3px;margin-bottom:3rem;border-left:2px solid var(--d);padding-left:1rem}
+h1{font-size:clamp(32px,7vw,56px);letter-spacing:8px;color:var(--g);margin-bottom:.5rem;font-weight:400}
+h1::after{content:' ▌';animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.lore{font-size:13px;color:var(--d);line-height:2.2;margin:2.5rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.lore em{color:#005533;font-style:normal}
+.transmission{margin:2rem 0;padding:2rem;border:1px solid var(--d);background:var(--mid);position:relative}
+.transmission::before{content:'INTERCEPTED TRANSMISSION — UNDATED';position:absolute;top:-10px;left:12px;background:var(--mid);padding:0 8px;font-size:10px;color:var(--d);letter-spacing:2px}
+.ct{font-size:22px;color:var(--g);letter-spacing:4px;line-height:2.5;word-spacing:12px}
+.footer-note{font-size:11px;color:var(--d);margin-top:2rem;line-height:2;border-top:1px solid #001a0e;padding-top:1.5rem}
+/* answer input - hidden styling, looks like decorative element */
+.answer-zone{margin-top:3rem;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.answer-zone p{font-size:11px;color:var(--d);letter-spacing:2px;margin-bottom:1rem}
+#ans{width:100%;background:transparent;border:none;border-bottom:1px solid var(--d);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:16px;padding:8px 0;outline:none;letter-spacing:3px}
+#ans:focus{border-bottom-color:var(--g)}
+#ans::placeholder{color:#002211;letter-spacing:2px}
+#fb{min-height:32px;margin-top:1rem;font-size:12px;color:var(--d);letter-spacing:1px;transition:color .3s}
+#fb.ok{color:var(--g)}
+#fb.err{color:var(--r)}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--d);padding:.6rem 2rem;display:flex;justify-content:space-between;font-size:10px;color:var(--d);background:var(--dark);letter-spacing:1px}
+/* ghost hint - invisible same color as bg */
+.ghost{color:var(--dark);font-size:9px;user-select:text;line-height:3}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SECTOR_NULL</span>
+  <div class="phases">
+    <div class="ph cur">I</div>
+    <div class="ph">II</div>
+    <div class="ph">III</div>
+    <div class="ph">IV</div>
+    <div class="ph">V</div>
+  </div>
+  <span id="clk"></span>
+</header>
+
+<main>
+  <div class="stamp">FRAGMENT 001 // CLASSIFICATION: RESTRICTED // ORIGIN: UNDISCLOSED</div>
+
+  <h1>DISPLACEMENT</h1>
+
+  <div class="lore">
+    In the first century before the common era, a general and statesman developed
+    a method of communication so simple it was nearly invisible.<br><br>
+    He did not need complex machinery. He needed only the alphabet
+    and an agreed number — a <em>shift</em> — known only to sender and receiver.<br><br>
+    His enemies intercepted every message. They understood none of them.<br><br>
+    When he was killed on the Ides of March, 44 BC, the secret died with most of his correspondents.
+    A single encoded fragment survived — copied by a monk in 1187 AD, dismissed as
+    <em>"a corruption of Latin scripture."</em><br><br>
+    The monk was wrong.
+  </div>
+
+  <div class="transmission">
+    <div class="ct">
+      WH&nbsp;WH V&nbsp;JRRG&nbsp;SDWK,<br>
+      EXW&nbsp;WKH&nbsp;ULYHU<br>
+      KDV&nbsp;QRW&nbsp;HQGHG.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    The fragment above matches no known Latin dialect.<br>
+    Cryptanalysts in 1923 noted the letter frequency distribution suggests English.<br>
+    The encoding method is consistent with what historians call <em>"the old displacement."</em><br>
+    The shift value appears nowhere in this document.<br>
+    <span class="ghost">the shift is three. always has been.</span>
+  </div>
+
+  <div class="answer-zone">
+    <p>// SUBMIT DECODED TRANSMISSION</p>
+    <input id="ans" type="text" placeholder="_ _ _ _ _ _ _ _ _ _ _ _" autocomplete="off" spellcheck="false" maxlength="60"/>
+    <div id="fb"></div>
+  </div>
+</main>
+
+<footer>
+  <span>SECTOR_NULL</span>
+  <span>I / V</span>
+  <span id="sid"></span>
+</footer>
+
+<script>
+const TARGET = "YH YH V JRRG SDWK,\nEXW WKH ULYHU\nKDV QRW HQGHG.";
+// decoded: YE YE S GOOD PATH, BUT THE RIVER HAS NOT ENDED.
+// acceptable answers (key fragments)
+const ACCEPT = [
+  'YE YE S GOOD PATH BUT THE RIVER HAS NOT ENDED',
+  'YE YES GOOD PATH BUT THE RIVER HAS NOT ENDED',
+  'YES GOOD PATH BUT THE RIVER HAS NOT ENDED',
+  'THE RIVER HAS NOT ENDED',
+  'RIVER HAS NOT ENDED',
+  'GOOD PATH BUT THE RIVER HAS NOT ENDED'
+];
+
+function norm(s){ return s.toUpperCase().replace(/[^A-Z\s]/g,'').replace(/\s+/g,' ').trim(); }
+
+document.getElementById('ans').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = norm(this.value);
+  const fb = document.getElementById('fb');
+  if(ACCEPT.some(a => v.includes(norm(a).split(' ').slice(0,3).join(' ')) || norm(a).includes(v.split(' ').slice(0,3).join(' ')) || v === norm(a))){
+    fb.className = 'ok';
+    fb.textContent = '> transmission decoded. the path is open.';
+    sessionStorage.setItem('p1','1');
+    setTimeout(()=>{ window.location.href='../phase2/index.html'; }, 1800);
+  } else {
+    fb.className = 'err';
+    fb.textContent = '> incorrect. the displacement is fixed. so is the answer.';
+  }
+});
+
+document.getElementById('sid').textContent = 'SID:'+Math.random().toString(36).slice(2,9).toUpperCase();
+function tick(){document.getElementById('clk').textContent=new Date().toISOString().replace('T',' ').slice(0,19)}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>

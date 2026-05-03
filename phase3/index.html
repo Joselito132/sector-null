@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL_03</title>
+<!--
+  FRAGMENT III — THE DOT AND THE DASH
+  Samuel Morse, 1836. Alfred Vail, ignored by history.
+  The code was never meant to be secret. It was meant to be fast.
+  But speed and secrecy often travel the same road.
+
+  -.- . -. .---   .. -.. .-. .- --.
+  two words. one name. the password is what you hear.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+:root{--g:#00ff88;--d:#003322;--dark:#030805;--mid:#0a0f0b;--t:#009955;--r:#cc2233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--t);font-family:'Share Tech Mono',monospace;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none}
+header{border-bottom:1px solid var(--d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--d);letter-spacing:2px;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:15px;color:var(--g);letter-spacing:6px}
+.phases{display:flex;gap:5px}
+.ph{width:20px;height:20px;border-radius:50%;border:1px solid var(--d);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.ph.cur{border-color:var(--g);color:var(--g)}
+.ph.done{background:var(--d);color:var(--g);border-color:var(--d)}
+main{max-width:660px;margin:0 auto;padding:3rem 1.5rem 7rem}
+.stamp{font-size:11px;color:var(--d);letter-spacing:3px;margin-bottom:3rem;border-left:2px solid var(--d);padding-left:1rem}
+h1{font-size:clamp(32px,7vw,56px);letter-spacing:8px;color:var(--g);margin-bottom:.5rem;font-weight:400}
+h1::after{content:' ▌';animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.lore{font-size:13px;color:var(--d);line-height:2.2;margin:2.5rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.lore em{color:#005533;font-style:normal}
+.transmission{margin:2rem 0;padding:2rem;border:1px solid var(--d);background:var(--mid);position:relative}
+.transmission::before{content:'SIGNAL BURST — UNCLASSIFIED ORIGIN';position:absolute;top:-10px;left:12px;background:var(--mid);padding:0 8px;font-size:10px;color:var(--d);letter-spacing:2px}
+.ct{font-size:20px;color:var(--g);letter-spacing:6px;line-height:3;word-break:break-all}
+.footer-note{font-size:11px;color:var(--d);margin-top:2rem;line-height:2.2;border-top:1px solid #001a0e;padding-top:1.5rem}
+/* gate */
+.gate{margin-top:2rem;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.gate p{font-size:11px;color:var(--d);letter-spacing:2px;margin-bottom:1rem}
+#pw{width:100%;background:transparent;border:none;border-bottom:1px solid var(--d);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:15px;padding:8px 0;outline:none;letter-spacing:4px;text-transform:uppercase}
+#pw:focus{border-bottom-color:var(--g)}
+#pw::placeholder{color:#001a0e}
+#fb{min-height:32px;margin-top:1rem;font-size:12px;letter-spacing:1px;transition:color .3s;color:var(--d)}
+#fb.ok{color:var(--g)}
+#fb.err{color:var(--r)}
+.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* morse reference — faded, looks decorative */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:3px;margin-top:1rem;opacity:.25}
+.ref-grid div{font-size:10px;color:var(--d);padding:2px 4px}
+.ref-grid span{color:var(--g);margin-right:4px}
+/* ghost hint */
+.ghost{color:var(--dark);font-size:9px;user-select:text}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--d);padding:.6rem 2rem;display:flex;justify-content:space-between;font-size:10px;color:var(--d);background:var(--dark);letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SECTOR_NULL</span>
+  <div class="phases">
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph cur">III</div>
+    <div class="ph">IV</div>
+    <div class="ph">V</div>
+  </div>
+  <span id="clk"></span>
+</header>
+
+<main>
+  <div class="stamp">FRAGMENT 003 // CLASSIFICATION: RESTRICTED // LAYER: SIGNAL</div>
+
+  <h1>FREQUENCY</h1>
+
+  <div class="lore">
+    In 1836, Samuel Morse watched a man die because a message arrived too late.<br><br>
+    His wife. A letter. Days in transit. She was already buried by the time he read it.<br><br>
+    He spent the rest of his life making sure messages could travel faster than grief.<br><br>
+    The code he built used only two states: <em>presence</em> and <em>absence.</em>
+    Short. Long. Dot. Dash. Everything else was silence.<br><br>
+    By 1866, a cable under the Atlantic carried his code between continents.
+    Governments used it. Spies used it. Lovers used it.<br><br>
+    The signal below was recovered from a telegraph archive in Leiden, Netherlands.
+    It was filed under the name <em>"undeliverable."</em><br><br>
+    No sender. No recipient. Only the pattern.
+  </div>
+
+  <div class="transmission">
+    <div class="ct">
+      -.- .  -. .---<br>
+      .. -..  .-. .- --.
+    </div>
+    <p style="font-size:10px;color:var(--d);margin-top:1.5rem;letter-spacing:1px">
+      // two lines. two words. spaces separate letters. double space separates words.
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Every signal has a source. Every source has a name.<br>
+    The pattern above encodes something that was never meant to be found.<br>
+    What you decode is the key to the next layer.<br>
+    Enter it below. No spaces. No punctuation. Just the name.<br>
+    <br>
+    <em style="color:#002a1a">The dead letter office kept everything. Even things that were never sent.</em>
+    <span class="ghost">Again?? I'm thinking about calling you "Ignoramus"</span>
+  </div>
+
+  <!-- Decorative morse reference (looks like noise, is actually useful) -->
+
+  <div class="gate">
+    <p>// THE SIGNAL RESOLVES TO A NAME. ENTER IT.</p>
+    <input id="pw" type="password" placeholder="_ _ _ _ _ _ _ _ _" autocomplete="off" maxlength="30"/>
+    <div id="fb"></div>
+  </div>
+</main>
+
+<footer>
+  <span>SECTOR_NULL</span>
+  <span>III / V</span>
+  <span id="sid"></span>
+</footer>
+
+<script>
+const ACCEPT = ['KENJIDRAG','KENJI DRAG','KENJI-DRAG'];
+function norm(s){ return s.toUpperCase().replace(/[^A-Z]/g,''); }
+
+document.getElementById('pw').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = norm(this.value);
+  const fb = document.getElementById('fb');
+  if(ACCEPT.map(a=>norm(a)).includes(v)){
+    fb.className = 'ok';
+    fb.textContent = '> signal resolved. the name is known. proceed.';
+    sessionStorage.setItem('p3','1');
+    setTimeout(()=>{ window.location.href='../phase4/index.html'; }, 1800);
+  } else {
+    fb.className = 'err';
+    fb.textContent = '> unrecognized signal. the pattern does not change.';
+    this.classList.remove('shake'); void this.offsetWidth; this.classList.add('shake');
+  }
+});
+
+document.getElementById('sid').textContent = 'SID:'+Math.random().toString(36).slice(2,9).toUpperCase();
+function tick(){document.getElementById('clk').textContent=new Date().toISOString().replace('T',' ').slice(0,19)}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>

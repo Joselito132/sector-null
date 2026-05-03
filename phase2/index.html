@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL_02</title>
+<!--
+  FRAGMENT II — THE LANGUAGE OF MACHINES
+  In 1987, RFC 989 formalized a method to encode binary data as printable text.
+  It was not invented for secrecy. It was invented for transmission.
+  But anything that travels unread is, by nature, a secret.
+  tool: open a terminal. type what you know.
+  echo "c2VjdG9yX251bGxfcGhhc2Uz" | base64 -d
+  or visit: gchq.github.io/CyberChef
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+:root{--g:#00ff88;--d:#003322;--dark:#030805;--mid:#0a0f0b;--t:#009955;--r:#cc2233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--t);font-family:'Share Tech Mono',monospace;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none}
+header{border-bottom:1px solid var(--d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--d);letter-spacing:2px;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:15px;color:var(--g);letter-spacing:6px}
+.phases{display:flex;gap:5px}
+.ph{width:20px;height:20px;border-radius:50%;border:1px solid var(--d);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.ph.cur{border-color:var(--g);color:var(--g)}
+.ph.done{background:var(--d);color:var(--g);border-color:var(--d)}
+main{max-width:660px;margin:0 auto;padding:3rem 1.5rem 7rem}
+.stamp{font-size:11px;color:var(--d);letter-spacing:3px;margin-bottom:3rem;border-left:2px solid var(--d);padding-left:1rem}
+h1{font-size:clamp(32px,7vw,56px);letter-spacing:8px;color:var(--g);margin-bottom:.5rem;font-weight:400}
+h1::after{content:' ▌';animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.lore{font-size:13px;color:var(--d);line-height:2.2;margin:2.5rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.lore em{color:#005533;font-style:normal}
+.transmission{margin:2rem 0;padding:2rem;border:1px solid var(--d);background:var(--mid);position:relative}
+.transmission::before{content:'ENCODED PACKET — TIMESTAMP REDACTED';position:absolute;top:-10px;left:12px;background:var(--mid);padding:0 8px;font-size:10px;color:var(--d);letter-spacing:2px}
+.ct{font-size:16px;color:var(--g);letter-spacing:3px;line-height:2;word-break:break-all}
+.footer-note{font-size:11px;color:var(--d);margin-top:2rem;line-height:2.2;border-top:1px solid #001a0e;padding-top:1.5rem}
+.answer-zone{margin-top:3rem;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.answer-zone p{font-size:11px;color:var(--d);letter-spacing:2px;margin-bottom:1rem}
+#ans{width:100%;background:transparent;border:none;border-bottom:1px solid var(--d);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:15px;padding:8px 0;outline:none;letter-spacing:2px}
+#ans:focus{border-bottom-color:var(--g)}
+#ans::placeholder{color:#001a0e}
+#fb{min-height:32px;margin-top:1rem;font-size:12px;color:var(--d);letter-spacing:1px;transition:color .3s}
+#fb.ok{color:var(--g)}
+#fb.err{color:var(--r)}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--d);padding:.6rem 2rem;display:flex;justify-content:space-between;font-size:10px;color:var(--d);background:var(--dark);letter-spacing:1px}
+/* invisible ghost text - select all to find */
+.ghost{color:var(--dark);font-size:9px;user-select:text}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SECTOR_NULL</span>
+  <div class="phases">
+    <div class="ph done">✓</div>
+    <div class="ph cur">II</div>
+    <div class="ph">III</div>
+    <div class="ph">IV</div>
+    <div class="ph">V</div>
+  </div>
+  <span id="clk"></span>
+</header>
+
+<main>
+  <div class="stamp">FRAGMENT 002 // CLASSIFICATION: RESTRICTED // LAYER: ENCODING</div>
+
+  <h1>TRANSLATION</h1>
+
+  <div class="lore">
+    Before machines could speak to each other, they needed a common tongue.<br><br>
+    In the mid-twentieth century, engineers faced a problem:
+    binary data — the raw language of circuits — could not travel safely through
+    systems built for human text. Characters were lost. Signals corrupted.<br><br>
+    The solution was elegant. Take every three bytes of data.
+    Represent them as four printable characters using a fixed alphabet of 64 symbols.<br><br>
+    <em>A through Z. a through z. 0 through 9. Plus. Slash.</em><br><br>
+    The result looks like noise. It is not noise.<br>
+    It is a message waiting for someone who knows how to read it.<br><br>
+    The packet below was recovered from a decommissioned relay station in 2019.
+    No one claimed it. No one explained it. It was simply <em>there.</em>
+  </div>
+
+  <div class="transmission">
+    <div class="ct">c2VjdG9yX251bGxfcGhhc2Uz</div>
+  </div>
+
+  <div class="footer-note">
+    The packet uses standard 8-bit encoding.<br>
+    Its alphabet is not secret. Its contents are.<br>
+    Machines know how to read this. So might you.<br>
+    What is recovered from the packet is the path forward.<br>
+    <span class="ghost">base64.I think you're dumb</span>
+  </div>
+
+  <div class="answer-zone">
+    <p>// INPUT DECODED CONTENT</p>
+    <input id="ans" type="text" placeholder="_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _" autocomplete="off" spellcheck="false" maxlength="60"/>
+    <div id="fb"></div>
+  </div>
+</main>
+
+<footer>
+  <span>SECTOR_NULL</span>
+  <span>II / V</span>
+  <span id="sid"></span>
+</footer>
+
+<script>
+const ACCEPT = ['SECTOR_NULL_PHASE3','SECTOR NULL PHASE3','SECTOR NULL PHASE 3'];
+function norm(s){ return s.toUpperCase().replace(/[^A-Z0-9]/g,''); }
+
+document.getElementById('ans').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = norm(this.value);
+  const fb = document.getElementById('fb');
+  if(ACCEPT.map(a=>norm(a)).includes(v)){
+    fb.className = 'ok';
+    fb.textContent = '> packet decoded. layer two cleared.';
+    sessionStorage.setItem('p2','1');
+    setTimeout(()=>{ window.location.href='../phase3/index.html'; }, 1800);
+  } else {
+    fb.className = 'err';
+    fb.textContent = '> unrecognized output. the packet does not lie.';
+  }
+});
+
+document.getElementById('sid').textContent = 'SID:'+Math.random().toString(36).slice(2,9).toUpperCase();
+function tick(){document.getElementById('clk').textContent=new Date().toISOString().replace('T',' ').slice(0,19)}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>

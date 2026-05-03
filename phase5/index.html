@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL_05</title>
+<!--
+  FRAGMENT V — THE LAST LAYER
+  Steganography. From Greek: steganos (covered) + graphia (writing).
+  Not encryption. Not encoding. Concealment.
+  tool: aperisolve.com — upload signal.png
+  or: zsteg signal.png
+  what you recover is not a word. not a URL. not a name.
+  it is 66 characters. all hexadecimal.
+  if you know what that string format identifies, you know what to do.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+:root{--g:#00ff88;--d:#003322;--dark:#030805;--mid:#0a0f0b;--t:#009955;--r:#cc2233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--t);font-family:'Share Tech Mono',monospace;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.1) 3px,rgba(0,0,0,.1) 4px);pointer-events:none}
+header{border-bottom:1px solid var(--d);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--d);letter-spacing:2px;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:15px;color:var(--g);letter-spacing:6px}
+.phases{display:flex;gap:5px}
+.ph{width:20px;height:20px;border-radius:50%;border:1px solid var(--d);font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.ph.done{background:var(--d);color:var(--g);border-color:var(--d)}
+.ph.cur{border-color:var(--g);color:var(--g);box-shadow:0 0 8px #00ff8840}
+main{max-width:660px;margin:0 auto;padding:3rem 1.5rem 7rem}
+.stamp{font-size:11px;color:var(--d);letter-spacing:3px;margin-bottom:3rem;border-left:2px solid var(--d);padding-left:1rem}
+h1{font-size:clamp(32px,7vw,56px);letter-spacing:8px;color:var(--g);margin-bottom:.5rem;font-weight:400}
+h1::after{content:' ▌';animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.lore{font-size:13px;color:var(--d);line-height:2.2;margin:2.5rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.lore em{color:#005533;font-style:normal}
+.img-block{margin:2rem 0;padding:2rem;border:1px solid var(--d);background:var(--mid);position:relative;text-align:center}
+.img-block::before{content:'ARTIFACT — HANDLE WITH CARE';position:absolute;top:-10px;left:12px;background:var(--mid);padding:0 8px;font-size:10px;color:var(--d);letter-spacing:2px}
+.img-block img{max-width:100%;opacity:.85;filter:contrast(1.1) brightness(.9);cursor:pointer}
+.img-block p{font-size:10px;color:var(--d);margin-top:1rem;letter-spacing:1px}
+.footer-note{font-size:11px;color:var(--d);margin-top:2rem;line-height:2.4;border-top:1px solid #001a0e;padding-top:1.5rem}
+.footer-note em{color:#002a1a;font-style:normal}
+/* hex noise — real ID fragments blended with fake ones, indistinguishable visually */
+.hex-noise{margin:2rem 0;padding:1.5rem;border:1px solid #001a0e;background:var(--mid);font-size:11px;color:#001f12;line-height:2.2;letter-spacing:1px;word-break:break-all;user-select:none}
+.gate{margin-top:2.5rem;padding:1.5rem;border:1px solid #001a0e;background:var(--mid)}
+.gate p{font-size:11px;color:var(--d);letter-spacing:2px;margin-bottom:1rem}
+#ans{width:100%;background:transparent;border:none;border-bottom:1px solid var(--d);color:var(--g);font-family:'Share Tech Mono',monospace;font-size:13px;padding:8px 0;outline:none;letter-spacing:2px}
+#ans:focus{border-bottom-color:var(--g)}
+#ans::placeholder{color:#001a0e;font-size:11px}
+#fb{min-height:32px;margin-top:1rem;font-size:12px;letter-spacing:1px;transition:color .3s;color:var(--d)}
+#fb.ok{color:var(--g)}
+#fb.err{color:var(--r)}
+#reveal{display:none;margin-top:2rem;padding:2rem;border:1px solid var(--g);background:rgba(0,255,136,.02)}
+#reveal p{font-size:12px;color:var(--d);line-height:2.4;letter-spacing:.5px;margin-bottom:.5rem}
+#reveal em{color:#005533;font-style:normal}
+.id-box{font-size:12px;color:var(--g);letter-spacing:2px;line-height:2;word-break:break-all;margin:1.2rem 0;padding:1rem;border:1px solid var(--d);background:var(--dark);cursor:text;user-select:all}
+footer{position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--d);padding:.6rem 2rem;display:flex;justify-content:space-between;font-size:10px;color:var(--d);background:var(--dark);letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SECTOR_NULL</span>
+  <div class="phases">
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph done">✓</div>
+    <div class="ph cur">V</div>
+  </div>
+  <span id="clk"></span>
+</header>
+
+<main>
+  <div class="stamp">FRAGMENT 005 // CLASSIFICATION: EYES ONLY // LAYER: CONCEALMENT</div>
+
+  <h1>INVISIBLE</h1>
+
+  <div class="lore">
+    Steganography is older than encryption.<br><br>
+    In 440 BC, Histiaeus shaved a slave's head, tattooed a message on his scalp,
+    and waited for the hair to grow back before sending him across enemy lines.<br><br>
+    In World War II, German agents used microdots — photographs reduced to
+    the size of a period, hidden in the body of an ordinary letter.
+    The FBI found them only because they were looking for something else entirely.<br><br>
+    The principle is always the same: <em>the best hidden message
+    is one that doesn't appear to be a message at all.</em><br><br>
+    You are looking at an image. It appears to be static.
+    Noise. Interference. Nothing of value.<br><br>
+    You are wrong.
+  </div>
+
+  <div class="img-block">
+    <img src="signal.png" alt="" id="artifact" />
+    <p>// signal.png — download and examine. do not trust what you see.</p>
+  </div>
+
+  <div class="footer-note">
+    The image carries more than it shows.<br>
+    The least significant bits of each pixel encode a sequence.<br>
+    The sequence is not a word. Not a name. Not a URL.<br><br>
+    It is sixty-six characters long.<br>
+    Every character is a digit between 0 and 9, or a letter between a and f.<br><br>
+    <em>In 1956, engineers at IBM needed a way to represent binary data
+    that humans could write down without errors.
+    They chose sixteen symbols. They called it base sixteen.
+    Every cryptographic identity since then has spoken this language.</em><br><br>
+    If you recognize what a string of this length and format represents
+    in the context of privacy-preserving, decentralized communication —
+    you already know exactly what to do with it.<br><br>
+    If you don't, the river ends here for you.
+  </div>
+
+  <!-- Hex noise block: real ID fragments are buried inside fake data.
+       Visually identical. The only way to get the clean sequence is the image. -->
+  <div class="hex-noise" aria-hidden="true">
+    // CAPTURE BUFFER — INTEGRITY UNVERIFIED<br>
+    a3f1cc892b04d71e9a220f3308d6b48f8d0689aa...<br>
+    71cc3d8f2c991abc04de71cc3db9e131180e73ad...<br>
+    004f92ca20b3f71d5ca311cc76ddfddc6cdeed2e...<br>
+    5511ee2b401ccf08b3a24781ef41f3b23b280000...<br>
+    // end of buffer. 4 lines. 1 truth.
+  </div>
+
+  <div class="gate">
+    <p>// SUBMIT THE SEQUENCE RECOVERED FROM THE ARTIFACT</p>
+    <input id="ans" type="text" placeholder="66 characters. base 16. no spaces." autocomplete="off" spellcheck="false" maxlength="70"/>
+    <div id="fb"></div>
+  </div>
+
+  <div id="reveal">
+    <p>&gt; SEQUENCE VERIFIED.<br>
+    &gt; ALL FIVE FRAGMENTS RESOLVED.<br>
+    &gt; THE RIVER HAS ENDED.</p>
+    <br>
+    <p>&gt; what follows is an identifier.<br>
+    &gt; it belongs to a node on a network with no servers, no phone numbers, no names.<br>
+    &gt; the node is reachable only by those who know this string.<br>
+    &gt; you are now one of them.</p>
+    <div class="id-box" id="id-out"></div>
+    <p style="font-size:10px;color:#002a1a">// click to select — copy every character — precision is not optional</p>
+    <br>
+    <p>&gt; <em>say: "i found the end of the river"</em></p>
+  </div>
+</main>
+
+<footer>
+  <span>SECTOR_NULL</span>
+  <span>V / V</span>
+  <span id="sid"></span>
+</footer>
+
+<script>
+const ID = '05d6b48f8d0689aab9e131180e73adcc76ddfddc6cdeed2ea24781ef41f3b23b28';
+function norm(s){ return s.toLowerCase().replace(/\s/g,'').trim(); }
+
+document.getElementById('ans').addEventListener('keydown', function(e){
+  if(e.key !== 'Enter') return;
+  const v = norm(this.value);
+  const fb = document.getElementById('fb');
+  if(v === ID){
+    fb.className = 'ok';
+    fb.textContent = '> sequence verified. identity confirmed.';
+    sessionStorage.setItem('p5','1');
+    setTimeout(()=>{
+      const rev = document.getElementById('reveal');
+      document.getElementById('id-out').textContent = ID;
+      rev.style.display = 'block';
+      rev.scrollIntoView({behavior:'smooth'});
+    }, 1200);
+  } else if(v.length === 66 && /^[0-9a-f]+$/.test(v)){
+    fb.className = 'err';
+    fb.textContent = '> valid format. wrong sequence. the image does not lie.';
+  } else if(v.length > 0){
+    fb.className = 'err';
+    fb.textContent = '> incorrect. 66 hexadecimal characters. nothing more.';
+  }
+});
+
+document.getElementById('sid').textContent = 'SID:'+Math.random().toString(36).slice(2,9).toUpperCase();
+function tick(){document.getElementById('clk').textContent=new Date().toISOString().replace('T',' ').slice(0,19)}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>
